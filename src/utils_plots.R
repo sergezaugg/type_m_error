@@ -10,14 +10,18 @@ render_example_dataset_plot <- function(df, input) {
   bg_col <- if (dark_mode) "#000000" else "white"
   fg_col <- if (dark_mode) "#E0E0E0" else "#000000"
   bordr_col <- if (dark_mode) "#cccccc" else "#999999"
-  p_col_1 <- if (dark_mode) "#ffcc00" else "#ffaa00"
-  p_col_2 <- if (dark_mode) "#00dd00" else "#00bb00"  
+  p_col_1 <- if (dark_mode) "#0088ff" else "#0088ff"
+  p_col_2 <- if (dark_mode) "#0088ff" else "#0088ff"  
   
   ggplot(df) +
     geom_jitter(
       aes(x = group, y = response, color = group),
       width = 0.15,
       height = 0
+    ) +
+    labs(
+      x = "Group",
+      y = "Response"
     ) +
     scale_color_manual(values = c("A"  = p_col_1, "B" = p_col_2)) + 
     theme_minimal() +
@@ -30,8 +34,11 @@ render_example_dataset_plot <- function(df, input) {
       axis.ticks = element_line(color = fg_col),
       axis.text = element_text(color = fg_col, size = 11),
       axis.title = element_text(color = fg_col),
-      text = element_text(color = fg_col)
-    )
+      text = element_text(color = fg_col),
+      legend.position = "none",
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14)
+    ) 
 }
 
 
@@ -57,6 +64,10 @@ render_sim_result_plot <- function(df, input) {
       color = bordr_col,
       linewidth = 1.0
     ) +
+    labs(
+      x = "Estimate",
+      y = "P-value"
+    ) +
     annotate(
       "text",
       x = Inf,
@@ -64,7 +75,8 @@ render_sim_result_plot <- function(df, input) {
       label = paste0("α = ", input$val_alpha),
       hjust = 1.1,
       vjust = -0.5,
-      size = 5
+      size = 5,
+      colour = fg_col
     ) +
     geom_vline(
       xintercept = input$val_true_effect,
@@ -80,7 +92,8 @@ render_sim_result_plot <- function(df, input) {
       angle = 90,
       hjust = 1.2,
       vjust = 1.5,
-      size = 5
+      size = 5,
+      colour = fg_col
     ) +
     theme_minimal() +
     theme(
@@ -93,9 +106,10 @@ render_sim_result_plot <- function(df, input) {
       axis.text = element_text(color = fg_col, size = 11),
       axis.title = element_text(color = fg_col),
       text = element_text(color = fg_col),
-      legend.position = "none"
+      legend.position = "none",
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14)
     )
-
 }
 
 

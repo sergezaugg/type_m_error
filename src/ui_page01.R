@@ -53,7 +53,7 @@ ui_page01 <- function() {
                 card_header("Std. effect size"),
                 card_body(
                   h2(textOutput("stand_eff_size"),
-                     style = "color: #0099ff; margin: 0; font-size: 20px;"
+                     style = "color: #0099ff; margin: 0; font-size: 18px;"
                   )
                 )
               ),
@@ -63,7 +63,7 @@ ui_page01 <- function() {
                 card_header("Effective power"),
                 card_body(
                   h2(textOutput("pow_calc_pow"),
-                     style = "color: #0099ff; margin: 0; font-size: 20px;"
+                     style = "color: #0099ff; margin: 0; font-size: 18px;"
                   )
                 )
               ),

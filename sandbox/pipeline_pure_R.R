@@ -4,7 +4,10 @@
 # ---------------------------
 
 source("src/utils_sim.R")
-library(tidyverse)
+library(dplyr)
+library(purrr)
+library(tibble)
+library(ggplot2)
 
 #-------------------------------
 # (pannel 1) inputs
