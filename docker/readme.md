@@ -14,12 +14,10 @@ docker build            -t type-m-error:v0.0.0 -f docker/v3/Dockerfile .
 
 ### 2.1 Creates container from image and start
 ```
-# create container 2 and start (one-liner)
 docker run -d -p 50111:3838 --name typemerror-cont type-m-error:v0.0.0
 ```
 
 ### 2.2 Local check/usage in browser 
-http://localhost:3838  
 http://localhost:50111  
 
 ### 2.3 Stop container
