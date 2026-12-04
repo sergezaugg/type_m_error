@@ -47,6 +47,66 @@
 
 
 
+/* =========================
+   LIGHT MODE
+   ========================= */
+[data-bs-theme='light'] {
+  --bs-body-bg: #f4f5f7;
+  --bs-body-color: #111122;  /* card title */
+  --bs-heading-color: #111122; /* headers */
+}
+
+/* =========================
+   DARK MODE
+   ========================= */
+[data-bs-theme='dark'] {
+  --bs-body-bg: #040507;
+  --bs-body-color: #eeffff; /* card title */
+  --bs-heading-color: #eeffff; /* headers */
+}
+
+
+/* LIGHT MODE */
+[data-bs-theme="light"] .card {
+  --bs-card-bg: #ffffff;
+  --bs-card-border-color: #99aaaa;
+}
+
+/* DARK MODE */
+[data-bs-theme="dark"] .card {
+  --bs-card-bg: #222222;
+  --bs-card-border-color: #999999;
+}
+
+
+
+
+
+/* Light mode */
+[data-bs-theme="light"] #btn_rerun ,
+[data-bs-theme="light"] #btn_rerun_sim {
+  --bs-btn-bg: #007800;
+  --bs-btn-hover-bg: #007800;
+  --bs-btn-active-bg: #007800;
+  --bs-btn-border-color: #007800;
+  --bs-btn-color: #ffff00;
+  color: #ff00ff !important;
+  background-color: #007800 !important;
+  background-image: none !important;
+}
+
+/* Dark mode */
+[data-bs-theme="dark"] #btn_rerun ,
+[data-bs-theme="dark"] #btn_rerun_sim {
+  --bs-btn-bg: #ff00ff;
+  --bs-btn-hover-bg: #ff00ff;
+  --bs-btn-active-bg: #126071;
+  --bs-btn-border-color: #170080;
+  --bs-btn-color: #ff00ff;
+  color: #007800 !important;
+  background-color: #ff00ff !important;
+  background-image: none !important;
+}
 
 
 
