@@ -16,6 +16,7 @@
 # styler::style_file("src/utils_sim.R")
 # styler::style_file("src/server_page01.R")
 
+library('testthat')
 
 source("src/utils_sim.R")
 library(tidyverse)
