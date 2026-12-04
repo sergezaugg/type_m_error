@@ -51,13 +51,20 @@
 [data-bs-theme='light'] {
   --bs-body-bg: rgb(247, 242, 237);
   --bs-body-color: rgb(57, 51, 46);
-  --bs-heading-color: rgb(57, 51, 46);
+  --bs-heading-color: var(--bs-body-color);
 }
 
 [data-bs-theme="light"] .card {
   --bs-card-bg: rgb(255, 255, 255);
   --bs-card-border-color: rgb(207, 197, 184);
 }
+
+
+[data-bs-theme="light"] .well {
+  background-color: rgb(235, 227, 218);
+  color: var(--bs-body-color);
+}
+
 
 /* Buttons */
 [data-bs-theme="light"] #btn_rerun,
@@ -68,8 +75,8 @@
   --bs-btn-border-color: rgb(118, 100, 81);
   --bs-btn-color: rgb(255, 255, 255);
 
-  color: rgb(255, 255, 255) !important;
-  background-color: rgb(165, 143, 125) !important;
+  color: rgb(36, 33, 30) !important;
+  background-color: rgb(195, 184, 170) !important;
   background-image: none !important;
 }
 
@@ -80,12 +87,17 @@
 [data-bs-theme='dark'] {
   --bs-body-bg: rgb(8, 5, 00);
   --bs-body-color: rgb(216, 208, 197);
-  --bs-heading-color: rgb(232, 222, 210);
+  --bs-heading-color: var(--bs-body-color);
 }
 
 [data-bs-theme="dark"] .card {
   --bs-card-bg: rgb(48, 43, 39);
   --bs-card-border-color: rgb(81, 72, 64);
+}
+
+[data-bs-theme="dark"] .well {
+  background-color: rgb(25, 22, 18);
+  color: var(--bs-body-color);
 }
 
 /* Buttons */
@@ -97,8 +109,8 @@
   --bs-btn-border-color: rgb(181, 161, 139);
   --bs-btn-color: rgb(36, 33, 30);
 
-  color: rgb(36, 33, 30) !important;
-  background-color: rgb(181, 161, 139) !important;
+  color: rgb(232, 222, 210)  !important;
+  background-color: rgb(81, 72, 64) !important;
   background-image: none !important;
 }
 

@@ -23,10 +23,7 @@
 # styler::style_file("src/utils_sim.R")
 # styler::style_file("src/server_page01.R")
 
-# ---------------------------
-# library('testthat')
 
-testthat::test_dir("tests")
 
 
 
