@@ -28,7 +28,7 @@ render_example_dataset_plot <- function(df, input) {
     theme(
       plot.margin = margin(t = 20, r = 10, b = 10, l = 10),
       panel.background = element_rect(fill = bg_col),
-      plot.background = element_rect(fill = bg_col),
+      plot.background = element_rect(fill = bg_col, colour = bg_col, linewidth = 0),
       panel.border = element_rect(fill = NA, color = bordr_col, linewidth = 0.8),
       panel.grid = element_blank(),
       axis.ticks = element_line(color = fg_col),
@@ -99,7 +99,7 @@ render_sim_result_plot <- function(df, input) {
     theme(
       plot.margin = margin(t = 20, r = 10, b = 10, l = 10),
       panel.background = element_rect(fill = bg_col),
-      plot.background = element_rect(fill = bg_col),
+      plot.background = element_rect(fill = bg_col, colour = bg_col, linewidth = 0),
       panel.grid = element_blank(),
       panel.border = element_rect(fill = NA, color = bordr_col, linewidth = 0.8),
       axis.ticks = element_line(color = fg_col),
