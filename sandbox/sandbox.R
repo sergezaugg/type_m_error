@@ -8,6 +8,13 @@
 # renv::snapshot() # Update renv.lock (uses static code analysis, not the packages currently loaded)
 # renv::activate()
 # renv::restore()  # Restore packages from renv.lock
+# renv::install("testthat")
+# renv::install("shinytest2")
+# renv::remove("testthat")
+# renv::remove("shinytest2")
+# renv::clean()
+# renv::snapshot()
+
 # ---------------------------
 
 # install.packages("styler")
@@ -17,7 +24,7 @@
 # styler::style_file("src/server_page01.R")
 
 # ---------------------------
-library('testthat')
+# library('testthat')
 
 testthat::test_dir("tests")
 
