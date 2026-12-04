@@ -27,4 +27,4 @@ jobs:
 
       - name: Run testthat
         run: |
-          Rscript -e 'testthat::test_dir("tests/testthat")'
+          Rscript -e 'testthat::test_dir("tests")'
