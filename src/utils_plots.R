@@ -75,7 +75,8 @@ render_sim_result_plot <- function(df, input) {
       label = paste0("α = ", input$val_alpha),
       hjust = 1.1,
       vjust = -0.5,
-      size = 5
+      size = 5,
+      colour = fg_col
     ) +
     geom_vline(
       xintercept = input$val_true_effect,
@@ -91,7 +92,8 @@ render_sim_result_plot <- function(df, input) {
       angle = 90,
       hjust = 1.2,
       vjust = 1.5,
-      size = 5
+      size = 5,
+      colour = fg_col
     ) +
     theme_minimal() +
     theme(
