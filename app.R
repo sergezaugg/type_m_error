@@ -4,8 +4,11 @@
 # ---------------------------
 
 library(shiny)
-library(tidyverse)
 library(bslib)
+library(dplyr)
+library(purrr)
+library(tibble)
+library(ggplot2)
 library(metafor)
 
 source("src/utils_sim.R")

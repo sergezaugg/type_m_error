@@ -19,9 +19,6 @@
 # ---------------------------
 library('testthat')
 
-source("src/utils_sim.R")
-library(tidyverse)
-
 testthat::test_dir("tests")
 
 

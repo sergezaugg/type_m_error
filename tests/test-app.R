@@ -9,7 +9,6 @@
 # prepare test session
 
 source("../src/utils_sim.R")
-library(tidyverse)
 
 # inputs
 val_alpha <- 0.05
