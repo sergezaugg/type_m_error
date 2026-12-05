@@ -1,5 +1,13 @@
 # Underpowered Research Undermines Science
 
+
+[![Python package tests](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml/badge.svg)](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml)
+![R](https://img.shields.io/badge/R-4.5.1-blue?logo=r&logoColor=white)
+[![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/type_m_error)](https://github.com/sergezaugg/type_m_error/tags)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Deployed on Posit Connect Cloud](https://img.shields.io/badge/Deployed%20on-Posit%20Connect%20Cloud-blue?logo=posit&logoColor=white)](https://serge-zaugg-jbd0hdajdppyc.share.connect.posit.cloud/)
+
+
 ### Features
 This Shiny web-app offers an interactive exploration of why underpowered studies are problematic.
 The bias induced by selective publishing of 'significant' underpowered studies is sometimes called the "Type-M error"
