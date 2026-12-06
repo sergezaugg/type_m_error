@@ -14,7 +14,7 @@ library(ggplot2)
 
 val_alpha <- 0.05
 val_true_effect <- 0.5
-val_true_sd <- 1.0
+val_true_sd <- 0.5
 val_n_per_group <- 30
 val_m_studies <- 200
 
@@ -163,9 +163,17 @@ sprintf(
 
 
 
+# power 
+pow_calc <- power.t.test(
+  delta = 0.0,       
+  sd = 2,         
+  sig.level = 0.05,
+  n = 20,
+  type = "two.sample",
+  alternative = "two.sided"
+)
 
-
-
+pow_calc$power
 
 
 

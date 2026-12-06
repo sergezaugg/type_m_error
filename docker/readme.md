@@ -6,8 +6,8 @@
 
 ## 1. Build image 
 ```
-docker build --no-cache -t type-m-error:v0.0.0 -f docker/v3/Dockerfile .
-docker build            -t type-m-error:v0.0.0 -f docker/v3/Dockerfile .
+docker build --no-cache -t type-m-error:v0.0.0 -f docker/v3/Dockerfile .    
+docker build            -t type-m-error:v0.0.0 -f docker/v3/Dockerfile .    
 ```
 
 ## 2. Usage 

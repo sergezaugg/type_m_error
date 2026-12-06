@@ -9,17 +9,12 @@ FROM rocker/shiny:4.5.1
 # Application directory
 WORKDIR /srv/shiny-server
 
-
 # Install Linux system dependencies
-RUN apt-get update && apt-get install -y \
-    libwebp-dev \
-    libwebpdemux2 \
-    libwebpmux3 \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libuv1-dev \
-    curl \
     libcurl4-openssl-dev \
+    pkg-config \
     && rm -rf /var/lib/apt/lists/*
-    
     
 # Remove default Shiny examples and welcome page
 RUN rm -rf /srv/shiny-server/*
@@ -34,7 +29,6 @@ ENV RENV_CONFIG_CACHE_SYMLINKS=FALSE
 COPY renv.lock /srv/shiny-server/
 
 # Restore R packages
-#RUN R -e "renv::restore(prompt = FALSE)"
 RUN R -e "renv::restore(library = .libPaths(), prompt = FALSE)"
 
 # Copy application

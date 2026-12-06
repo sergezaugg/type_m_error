@@ -118,12 +118,12 @@ ui_page01 <- function() {
               width = 4,
               h6("Reference", class = "text-center"),
               card(
-                height = "70px",
+                height = "80px",
                 padding = 0,
                 card_header("True effect"),
                 card_body(
                   h2(textOutput("true_effect"),
-                     style = "color: #0099ff; margin: 0; font-size: 16px;"
+                     style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
               ),
@@ -133,23 +133,23 @@ ui_page01 <- function() {
               h6("All studies", class = "text-center"),
               
               card(
-                height = "70px",
+                height = "80px",
                 padding = 0,
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput("poolmea_from_all"),
-                     style = "color: #0099ff; margin: 0; font-size: 16px;"
+                     style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
               ),
               
               card(
-                height = "70px",
+                height = "80px",
                 padding = 0,
                 card_header("Bias"),
                 card_body(
                   h2(textOutput("estimated_abs_bias_ns"),
-                     style = "color: #0099ff; margin: 0; font-size: 16px;"
+                     style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
               )
@@ -159,23 +159,23 @@ ui_page01 <- function() {
               h6("Studies with p≤α", class = "text-center"),
               
               card(
-                height = "70px",
+                height = "80px",
                 padding = 0,
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput("poolmea_from_sign"),
-                     style = "color: #0099ff; margin: 0; font-size: 16px;"
+                     style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
               ),
               
               card(
-                height = "70px",
+                height = "80px",
                 padding = 0,
                 card_header("Bias"),
                 card_body(
                   h2(textOutput("estimated_abs_bias_sign"),
-                     style = "color: #0099ff; margin: 0; font-size: 16px;"
+                     style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
               )
