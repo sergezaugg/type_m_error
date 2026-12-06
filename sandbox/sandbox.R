@@ -15,24 +15,17 @@
 # renv::clean()
 # renv::snapshot()
 
-
-
-
-
-
 # renv::settings$ignored.packages(c("testthat", "shinytest2"))
 # renv::snapshot()
 
-
-
-lock <- renv::lockfile_read("renv.lock")
-c(
-  tidyverse = "tidyverse" %in% names(lock$Packages),
-  ragg = "ragg" %in% names(lock$Packages),
-  testthat = "testthat" %in% names(lock$Packages),
-  shinytest2 = "shinytest2" %in% names(lock$Packages)
-)
-
+# lock <- renv::lockfile_read("renv.lock")
+# c(
+#   tidyverse = "tidyverse" %in% names(lock$Packages),
+#   ragg = "ragg" %in% names(lock$Packages),
+#   testthat = "testthat" %in% names(lock$Packages),
+#   shinytest2 = "shinytest2" %in% names(lock$Packages)
+# )
+# 
 
 
 
