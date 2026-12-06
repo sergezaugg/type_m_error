@@ -3,9 +3,6 @@
 # Author : Serge Zaugg
 # testthat::test_dir("tests")
 # ---------------------------
-
-library(shinytest2)
-
 test_that("Shiny app starts successfully", {
   
   app <- shinytest2::AppDriver$new(
