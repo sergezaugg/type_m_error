@@ -153,7 +153,7 @@ server_page01 <- function(input, output, session) {
     sprintf("%.2f", meta_calcul()$stand_eff_size)
   })
   output$pow_calc_pow <- renderText({
-    sprintf("%.0f%%", 100 * meta_calcul()$pow_calc_pow)
+    sprintf("%.1f%%", 100 * meta_calcul()$pow_calc_pow)
   })
   output$true_effect <- renderText({
     sprintf("%.2f", meta_results()$true_effect)
