@@ -26,12 +26,17 @@ ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.1 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.2 - © 2026 Serge Zaugg"),
   navbarPage(
     # custom formatted title
     title = app_custom_title(text = "Underpowered Research Undermines Science"),
     # main app's theme (initial)
-    theme = themes_li$Cerulean,
+    theme = bs_theme(version = 5, 
+      bootswatch = "cerulean", 
+      primary = "#B5A18B", secondary = "#B5A18B",
+      bg = "#EBE3DA", fg = "#191612"
+    ),
+
     navbar_options = navbar_options(theme = "auto"),
     # pages
     ui_page01(),

@@ -187,7 +187,6 @@ ui_page01 <- function() {
         width = 4,
         wellPanel(
           style = "height: 760px;",
-          h5(ptext$info_mainti_ti),
           h6(ptext$info_background_ti),
           p(ptext$info_background_tx),
           h6(ptext$info_thisapp_ti),

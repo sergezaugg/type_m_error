@@ -1,18 +1,20 @@
 # Underpowered Research Undermines Science
 
-
 [![Python package tests](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml/badge.svg)](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml)
 ![R](https://img.shields.io/badge/R-4.5.1-blue?logo=r&logoColor=white)
 [![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/type_m_error)](https://github.com/sergezaugg/type_m_error/tags)
 ![License](https://img.shields.io/badge/license-MIT-green)
 [![Deployed on Posit Connect Cloud](https://img.shields.io/badge/Deployed%20on-Posit%20Connect%20Cloud-blue?logo=posit&logoColor=white)](https://serge-zaugg-jbd0hdajdppyc.share.connect.posit.cloud/)
 
-
 ### Features
-This Shiny web-app offers an interactive exploration of why underpowered studies are problematic.
-The bias induced by selective publishing of 'significant' underpowered studies is sometimes called the "Type-M error"
+- Interactive exploration of why underpowered studies can be problematic.
+- Light & dark themes
+- For didactic purposes
+- Repo name is because bias from selective publishing of 'significant' studies is called "Type-M error"
 
-<img src="contents/underpowered.png" width="500">
+### Preview
+<img src="contents/Screenshot_drk.png" width="400">
+<img src="contents/Screenshot_lgt.png" width="400">
 
 ### Dependencies
 - R 4.5.1
@@ -30,9 +32,13 @@ The bias induced by selective publishing of 'significant' underpowered studies i
   * Check needed R packages: ```renv::status()```
   * Install packages from renv.lock: ```renv::restore()```
 
-### Usage - Start app (with R-studio)
+
+
+### Usage - Start app with R-studio (Recommended)
 Open repo in Rstudio as a project (e.g. double-click ```type_m_error.Rproj```)  
-Easiest is to open app.R and then use the "Run app" button  
+==> Easiest is to open app.R and then use the "Run app" button  
+
+
 For more control, use Rstudio's terminal and do  
 ```bash
 Rscript --vanilla -e "shiny::runApp(launch.browser = TRUE)"
@@ -42,27 +48,15 @@ More arguments can be provided, e.g.:
 Rscript --vanilla -e "shiny::runApp(launch.browser = TRUE, port = 3838, host = '127.0.0.1')"
 ```
 
-### Usage - Start app (with PowerShell)
 
-Navigate to dir containing Rscript.exe
 
-```bash
-cd <dir containing Rscript.exe>
-```
+### Usage - Docker Image 
 
-Example ```cd "C:\Program Files\R\R-4.5.1\bin\"``` path many vary on each computer.
+[See docker readme](docker/readme.md) to build a new image
 
-Install dependencies (skip if you already executed installation steps above)
+or 
 
-```bash
-.\Rscript -e "renv::restore(project = '.../type_m_error')"
-```
-
-Call Rscript with repo path as argument to runApp(), below replace ... by your path to repo
-
-```bash
-.\Rscript --no-init-file -e "shiny::runApp(appDir = '.../type_m_error', launch.browser = TRUE)"
-```
+[Download pre-built image from docker hub](https://hub.docker.com/r/sergezaugg/type-m-error)
 
 
 ### Project Structure
@@ -92,7 +86,28 @@ Web-app concept, analytics and implementation by Serge Zaugg ([Pollito-ML](https
 ### License
 [MIT License - © 2026 Serge Zaugg](LICENSE)
 
+# Appendix
 
+### Usage - Start app with PowerShell
 
+Navigate to dir containing Rscript.exe
+
+```bash
+cd <dir containing Rscript.exe>
+```
+
+Example ```cd "C:\Program Files\R\R-4.5.1\bin\"``` path many vary on each computer.
+
+Install dependencies (skip if you already executed installation steps above)
+
+```bash
+.\Rscript -e "renv::restore(project = '.../type_m_error')"
+```
+
+Call Rscript with repo path as argument to runApp(), below replace ... by your path to repo
+
+```bash
+.\Rscript --no-init-file -e "shiny::runApp(appDir = '.../type_m_error', launch.browser = TRUE)"
+```
 
 
