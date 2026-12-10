@@ -5,16 +5,14 @@
 
 ptext <- list(
   
-  info_expl_datasets_tx = "Inspect a few simulated datasets.
-    Each dataset is different due to simlated random error (SD).
-    In the full simulation, multiples datasets are generated.
+  info_expl_datasets_tx = "Inspect a few simulated datasets one by one.
+    Each dataset is different due to simulated random error.
+    In the full simulation, multiple datasets are generated.
     ",
-  
-  info_mainti_ti = "Underpowered Research Undermines Science",
   
   info_background_ti = "Background",
   info_background_tx = "
-    Research is constrained by competition between researchers and pressure to publish quickly.
+    Research is constrained by competition between teams and pressure to publish quickly.
     Consequently, researchers are incentivized to conduct studies with smallish sample sizes.
     The declared power (typically 80%) is often
     based on over-optimistic assumptions and the effective power is lower.
@@ -24,7 +22,7 @@ ptext <- list(
   
   info_thisapp_ti = "This app",
   info_thisapp_tx = "
-    Simulate the above phenomena and assess the severity of the problem.
+    Simulate the above phenomena under several scenarios to get an intuitive understanding of the problem.
     ",
   
   info_guide_ti = "Quick guide",
@@ -37,8 +35,8 @@ ptext <- list(
   
   info_hint_ti = "Hint from author",
   info_hint_tx = "
-    Many studies that claim 80% power probably have much less.
-    So try parameter values that give effective power 50% and less.
+    Set 3 sliders to have 80% power, then check how small increase in SD & reduction in Effect 
+    can have a considerable impact on effective power.
     ",
   
   methods_tx = list(

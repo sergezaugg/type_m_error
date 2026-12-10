@@ -30,6 +30,8 @@ The bias induced by selective publishing of 'significant' underpowered studies i
   * Check needed R packages: ```renv::status()```
   * Install packages from renv.lock: ```renv::restore()```
 
+
+
 ### Usage - Start app (with R-studio)
 Open repo in Rstudio as a project (e.g. double-click ```type_m_error.Rproj```)  
 Easiest is to open app.R and then use the "Run app" button  
@@ -63,6 +65,10 @@ Call Rscript with repo path as argument to runApp(), below replace ... by your p
 ```bash
 .\Rscript --no-init-file -e "shiny::runApp(appDir = '.../type_m_error', launch.browser = TRUE)"
 ```
+
+### Usage - Docker Image 
+
+[See docker readme](docker/readme.md)
 
 
 ### Project Structure

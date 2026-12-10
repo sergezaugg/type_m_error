@@ -48,6 +48,13 @@
 /* =========================
    LIGHT MODE — WARM STONE
    ========================= */
+   
+[data-bs-theme='light'] h6 {
+    font-size: 1.1rem;
+    color: rgb(57, 51, 46);
+    font-weight: 650;
+}
+
 [data-bs-theme='light'] {
   --bs-body-bg: rgb(247, 242, 237);
   --bs-body-color: rgb(57, 51, 46);
@@ -64,7 +71,6 @@
   background-color: #EBE3DA;
   color: var(--bs-body-color);
 }
-
 
 /* Buttons */
 [data-bs-theme="light"] #btn_rerun,
@@ -84,6 +90,13 @@
 /* =========================
    DARK MODE — WARM CHARCOAL
    ========================= */
+
+[data-bs-theme='dark'] h6 {
+    font-size: 1.1rem;
+    color: rgb(216, 208, 197);
+    font-weight: 650;
+}
+
 [data-bs-theme='dark'] {
   --bs-body-bg: rgb(8, 5, 00);
   --bs-body-color: rgb(216, 208, 197);
