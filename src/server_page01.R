@@ -5,13 +5,7 @@
 
 
 server_page01 <- function(input, output, session) {
-  observeEvent(input$theme,
-    {
-      session$setCurrentTheme(themes_li[[input$theme]])
-    },
-    ignoreInit = TRUE
-  )
-
+  
   #--------------------------
   # wrap user input into reactive lists
   par_a <- reactive(list(

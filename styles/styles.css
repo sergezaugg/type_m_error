@@ -61,7 +61,7 @@
 
 
 [data-bs-theme="light"] .well {
-  background-color: rgb(235, 227, 218);
+  background-color: #EBE3DA;
   color: var(--bs-body-color);
 }
 
