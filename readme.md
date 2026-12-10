@@ -36,7 +36,9 @@
 
 ### Usage - Start app with R-studio (Recommended)
 Open repo in Rstudio as a project (e.g. double-click ```type_m_error.Rproj```)  
-Easiest is to open app.R and then use the "Run app" button  
+==> Easiest is to open app.R and then use the "Run app" button  
+
+
 For more control, use Rstudio's terminal and do  
 ```bash
 Rscript --vanilla -e "shiny::runApp(launch.browser = TRUE)"
