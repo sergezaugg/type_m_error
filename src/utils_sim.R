@@ -61,7 +61,21 @@ pooled_estim_from_fixeff_ma <- function(df){
 
 
 
-
+combine_dfs_lin_re <- function(par_a, par_b, tau_sd_b = 0.0) {
+  
+  df_a <- simulate_linear_data(par_a)
+  df_a$group <- "A"
+  
+  # add random intercebp to broup B 
+  par_b$b0 <- par_b$b0 + rnorm(n = 1, mean = 0, sd = tau_sd_b)
+  
+  df_b <- simulate_linear_data(par_b)
+  df_b$group <- "B"
+ 
+  dfs <- bind_rows(df_a, df_b)
+  dfs <- dfs %>% mutate(group = factor(group))
+  return(dfs)
+}
 
 
 
