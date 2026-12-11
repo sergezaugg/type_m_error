@@ -5,7 +5,9 @@
 
 # first page
 
-ui_page01 <- function() { 
+ui_page_sim_01 <- function(id) { 
+  
+  ns <- NS(id)
   
   tabPanel(
     "Simulate",
@@ -20,15 +22,18 @@ ui_page01 <- function() {
             column(
               width = 5,
               sliderInput(
-                "val_n_per_group", "Sample size per group",
+                inputId = ns("val_n_per_group"), 
+                "Sample size per group",
                 min = 5, max = 200, value = 70, step = 1, ticks = FALSE,
               ),
               sliderInput(
-                "val_true_effect", "True effect",
+                inputId = ns("val_true_effect"), 
+                "True effect",
                 min = 0, max = 1, value = 0.5, step = 0.05, ticks = FALSE,
               ),
               sliderInput(
-                "val_true_sd", "True SD",
+                inputId = ns("val_true_sd"), 
+                "True SD",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               )
             ),
@@ -37,22 +42,26 @@ ui_page01 <- function() {
             # 2nd col
             column(
               width = 5,
-              radioButtons("val_alpha", "Significance level (α)",
-                           choices = c("0.01" = 0.01, "0.05" = 0.05, "0.10" = 0.10), selected = "0.05",
-                           # width = "100px"
-                           inline = TRUE
+              radioButtons(
+                inputId = ns("val_alpha"), 
+                 "Significance level (α)",
+                 choices = c("0.01" = 0.01, "0.05" = 0.05, "0.10" = 0.10), selected = "0.05",
+                 # width = "100px"
+                 inline = TRUE
               ),
-              radioButtons("val_m_studies", "M studies to simulate",
-                           choices = c(10, 50, 100), selected = 100,
-                           # width = "100px"
-                           inline = TRUE
+              radioButtons(
+                inputId = ns("val_m_studies"), 
+                "M studies to simulate",
+                 choices = c(10, 50, 100), selected = 100,
+                 # width = "100px"
+                 inline = TRUE
               ),
               card(
                 height = "70px",
                 padding = 0,
                 card_header("Std. effect size"),
                 card_body(
-                  h2(textOutput("stand_eff_size"),
+                  h2(textOutput(outputId = ns("stand_eff_size")),
                      style = "color: #0099ff; margin: 0; font-size: 18px;"
                   )
                 )
@@ -62,7 +71,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("Effective power"),
                 card_body(
-                  h2(textOutput("pow_calc_pow"),
+                  h2(textOutput(outputId = ns("pow_calc_pow")),
                      style = "color: #0099ff; margin: 0; font-size: 18px;"
                   )
                 )
@@ -83,10 +92,10 @@ ui_page01 <- function() {
               width = 7,
               div(
                 style = "text-align: right;",
-                actionButton("btn_rerun", "Next data set")
+                actionButton(inputId = ns("btn_rerun"), "Next data set")
               ),
               div(style = "height: 15px;"),
-              plotOutput("sim_plot", height = "250px")
+              plotOutput(outputId = ns("sim_plot"), height = "250px")
             )
           )
         )
@@ -104,12 +113,12 @@ ui_page01 <- function() {
               width = 6,
               div(
                 style = "text-align: right;",
-                actionButton("btn_rerun_sim", "Re-run simulation")
+                actionButton(inputId = ns("btn_rerun_sim"), "Re-run simulation")
               )
             )
           ),
           div(style = "height: 15px;"),
-          plotOutput("resu_plot", height = "400px")
+          plotOutput(outputId = ns("resu_plot"), height = "400px")
         ),
         wellPanel(
           style = "height: 250px;",
@@ -122,7 +131,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("True effect"),
                 card_body(
-                  h2(textOutput("true_effect"),
+                  h2(textOutput(outputId = ns("true_effect")),
                      style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
@@ -137,7 +146,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("Pooled effect"),
                 card_body(
-                  h2(textOutput("poolmea_from_all"),
+                  h2(textOutput(outputId = ns("poolmea_from_all")),
                      style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
@@ -148,7 +157,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("Bias"),
                 card_body(
-                  h2(textOutput("estimated_abs_bias_ns"),
+                  h2(textOutput(outputId = ns("estimated_abs_bias_ns")),
                      style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
@@ -163,7 +172,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("Pooled effect"),
                 card_body(
-                  h2(textOutput("poolmea_from_sign"),
+                  h2(textOutput(outputId = ns("poolmea_from_sign")),
                      style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )
@@ -174,7 +183,7 @@ ui_page01 <- function() {
                 padding = 0,
                 card_header("Bias"),
                 card_body(
-                  h2(textOutput("estimated_abs_bias_sign"),
+                  h2(textOutput(outputId = ns("estimated_abs_bias_sign")),
                      style = "color: #0099ff; margin: 0; font-size: 14px;"
                   )
                 )

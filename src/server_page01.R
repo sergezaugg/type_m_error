@@ -4,7 +4,9 @@
 # ---------------------------
 
 
-server_page01 <- function(input, output, session) {
+server_page01 <- function(id) {
+  
+  moduleServer(id, function(input, output, session) {
   
   #--------------------------
   # wrap user input into reactive lists
@@ -184,5 +186,7 @@ server_page01 <- function(input, output, session) {
 
   output$resu_plot <- renderPlot({
     render_sim_result_plot(df = df_plot(), input = input)
+  })
+  
   })
 }

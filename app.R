@@ -14,7 +14,7 @@ library(metafor)
 source("src/utils_sim.R")
 source("src/utils_plots.R")
 source("src/utils_styles.R")
-source("src/ui_page01.R")
+source("src/ui_page_sim_01.R")
 source("src/ui_page02.R")
 source("src/ui_page03.R")
 source("src/server_page01.R")
@@ -40,18 +40,20 @@ ui <- tagList(
 
     navbar_options = navbar_options(theme = "auto"),
     # pages
-    ui_page01(),
+    ui_page_sim_01(id = "aa"),
     ui_page02(),
     ui_page03(),
     # elements right of navbar
     nav_spacer(),
     nav_item(app_custom_theme_title("Theme")),
-    nav_item(input_dark_mode(id = "dark_mode", mode = "light")), 
+    # nav_item(input_dark_mode(id = "dark_mode", mode = "light")), 
+    nav_item(input_dark_mode(id = NS("aa")("dark_mode"), mode = "light"))
+    
   )
 )
 
 server <- function(input, output, session) {
-  server_page01(input, output, session)
+  server_page01(id = "aa")
 }
 
 # Run the application
