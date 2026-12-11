@@ -52,9 +52,7 @@ ui <- tagList(
     # elements right of navbar
     nav_spacer(),
     nav_item(app_custom_theme_title("Theme")),
-    nav_item(input_dark_mode(id = "dark_mode", mode = "light")),
-    # nav_item(input_dark_mode(id = NS("fe1")("dark_mode"), mode = "light"))
-    
+    nav_item(input_dark_mode(mode = "light")),
   )
 )
 
