@@ -65,7 +65,7 @@ render_sim_result_plot <- function(df, input) {
       linewidth = 1.0
     ) +
     labs(
-      x = "Estimate",
+      x = "Estimated effects",
       y = "P-value"
     ) +
     annotate(
