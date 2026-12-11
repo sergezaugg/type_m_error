@@ -22,20 +22,17 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-          
+
       - name: Docker metadata
         id: meta
         uses: docker/metadata-action@v6
         with:
           images: sergezaugg/type-m-error
           tags: |
-            type=ref,event=branch
-            type=sha
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
-          flavor: |
-            latest=auto
+            type=raw,value=latest
 
       - name: Build and push
         uses: docker/build-push-action@v6
