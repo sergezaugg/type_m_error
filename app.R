@@ -16,6 +16,7 @@ source("src/utils_plots.R")
 source("src/utils_styles.R")
 source("src/ui_page01.R")
 source("src/ui_page02.R")
+source("src/ui_page03.R")
 source("src/server_page01.R")
 source("contents/text_for_pages.R")
 
@@ -26,7 +27,7 @@ ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.2 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.3 - © 2026 Serge Zaugg"),
   navbarPage(
     # custom formatted title
     title = app_custom_title(text = "Underpowered Research Undermines Science"),
@@ -41,6 +42,7 @@ ui <- tagList(
     # pages
     ui_page01(),
     ui_page02(),
+    ui_page03(),
     # elements right of navbar
     nav_spacer(),
     nav_item(app_custom_theme_title("Theme")),
