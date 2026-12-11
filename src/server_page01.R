@@ -181,7 +181,7 @@ server_page01 <- function(id) {
   # map plots to output tags
 
   output$sim_plot <- renderPlot({
-    render_example_dataset_plot(df = df_sim_results(), input = input)
+    render_example_dataset_plot(df = df_sim_results())
   })
 
   output$resu_plot <- renderPlot({

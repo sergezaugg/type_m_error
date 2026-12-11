@@ -131,7 +131,23 @@
 
 
 
+/* LIGHT MODE */
+[data-bs-theme='light'] {
+  --plot-bg: rgb(247, 242, 237);
+  --plot-fg: rgb(57, 51, 46);
+  --plot-grid: rgb(207, 197, 184);
+  --plot-accent: #0088ff;
+  --plot-secondary: #B88646;
+}
 
+/* DARK MODE */
+[data-bs-theme='dark'] {
+  --plot-bg: rgb(8, 5, 0);
+  --plot-fg: rgb(216, 208, 197);
+  --plot-grid: rgb(81, 72, 64);
+  --plot-accent: #0088ff;
+  --plot-secondary: #B5A18B;
+}
 
 
 
