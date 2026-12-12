@@ -10,24 +10,35 @@ library(purrr)
 library(tibble)
 library(ggplot2)
 library(metafor)
+library(thematic)
 
 source("src/utils_sim.R")
 source("src/utils_plots.R")
 source("src/utils_styles.R")
-source("src/ui_page01.R")
+
+source("src/ui_page_sim_01_fe.R")
+source("src/ui_page_sim_02_re.R")
+
 source("src/ui_page02.R")
 source("src/ui_page03.R")
-source("src/server_page01.R")
+
+source("src/server_page_01_fe.R")
+source("src/server_page_02_re.R")
+
 source("contents/text_for_pages.R")
 
 # Tell shiny where to find contents
 addResourcePath("contents", "contents")
 
+# Enable automatic ggplot theming
+thematic::thematic_shiny()
+
 ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.3 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.4 - © 2026 Serge Zaugg"),
+  
   navbarPage(
     # custom formatted title
     title = app_custom_title(text = "Underpowered Research Undermines Science"),
@@ -40,18 +51,20 @@ ui <- tagList(
 
     navbar_options = navbar_options(theme = "auto"),
     # pages
-    ui_page01(),
+    ui_page_sim_01_fe(id = "fe1"),
+    ui_page_sim_02_re(id = "re1"),
     ui_page02(),
     ui_page03(),
     # elements right of navbar
     nav_spacer(),
     nav_item(app_custom_theme_title("Theme")),
-    nav_item(input_dark_mode(id = "dark_mode", mode = "light")), 
+    nav_item(input_dark_mode(mode = "light")),
   )
 )
 
 server <- function(input, output, session) {
-  server_page01(input, output, session)
+  server_page_01_fe(id = "fe1")
+  server_page_02_re(id = "re1")
 }
 
 # Run the application

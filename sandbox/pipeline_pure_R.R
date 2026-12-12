@@ -131,25 +131,9 @@ ci_lower <- res$ci.lb
 ci_upper <- res$ci.ub
 
 
-pooled_estim_from_fixeff_ma <- function(df){
-  # fixed effects meta analysis 
-  ma_mod <- rma(
-    yi = estimate,
-    sei = se_value,
-    data = df,
-    method = "FE"
-  )
-  # return 
-  list(
-    pooled_estimate = as.numeric(coef(ma_mod)),
-    ci_lower = ma_mod$ci.lb,
-    ci_upper = ma_mod$ci.ub
-  )
-}
-
 ma_res <- dat %>%
   filter(true_pos == TRUE) %>% 
-  pooled_estim_from_fixeff_ma()
+  pooled_estim_ma(ma_metod = "FE")
 
 sprintf(
   "%.2f (%.2f to %.2f)",

@@ -4,7 +4,9 @@
 # ---------------------------
 
 
-server_page01 <- function(input, output, session) {
+server_page_01_fe <- function(id) {
+  
+  moduleServer(id, function(input, output, session) {
   
   #--------------------------
   # wrap user input into reactive lists
@@ -49,7 +51,7 @@ server_page01 <- function(input, output, session) {
   #--------------------------
   # Simulate one realized data set when rerun button clicked
   df_sim_results <- reactive({
-    combine_dfs_lin(par_a(), par_b())
+    combine_dfs_lin(par_a(), par_b(), tau_sd_b = 0.0)
   }) |>
     bindEvent(
       input$btn_rerun,
@@ -64,7 +66,7 @@ server_page01 <- function(input, output, session) {
   # perform the full simulation (Simulate multiple times)
   df_esti_all <- reactive({
     map_dfr(1:as.numeric(input$val_m_studies), function(i) {
-      df_all <- combine_dfs_lin(par_a(), par_b())
+      df_all <- combine_dfs_lin(par_a(), par_b(), tau_sd_b = 0.0)
       fit_and_prep_mod_summary(data = df_all, i = i)
     })
   }) |> # do the simulation when any of below items is changed
@@ -94,7 +96,7 @@ server_page01 <- function(input, output, session) {
     if (df_plot()$true_pos %>% sum() > 0) { # spec: capture if not any study was significant
       ma_res_sign <- df_plot() %>%
         filter(true_pos == TRUE) %>%
-        pooled_estim_from_fixeff_ma()
+        pooled_estim_ma(ma_metod = "FE")
       poolmea_from_sign <- sprintf(
         "%.2f (%.2f-%.2f)",
         ma_res_sign$pooled_estimate,
@@ -112,7 +114,7 @@ server_page01 <- function(input, output, session) {
     }
 
     # meta-analysis stats from all studies
-    ma_res_all <- df_plot() %>% pooled_estim_from_fixeff_ma()
+    ma_res_all <- df_plot() %>% pooled_estim_ma(ma_metod = "FE")
     poolmea_from_all <- sprintf(
       "%.2f (%.2f-%.2f)",
       ma_res_all$pooled_estimate,
@@ -179,10 +181,12 @@ server_page01 <- function(input, output, session) {
   # map plots to output tags
 
   output$sim_plot <- renderPlot({
-    render_example_dataset_plot(df = df_sim_results(), input = input)
+    render_example_dataset_plot(df = df_sim_results())
   })
 
   output$resu_plot <- renderPlot({
     render_sim_result_plot(df = df_plot(), input = input)
+  })
+  
   })
 }
