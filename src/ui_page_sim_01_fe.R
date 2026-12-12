@@ -5,7 +5,7 @@
 
 # first page
 
-ui_page_sim_01 <- function(id) { 
+ui_page_sim_01_fe <- function(id) { 
   
   ns <- NS(id)
   

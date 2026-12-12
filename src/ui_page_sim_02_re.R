@@ -31,13 +31,13 @@ ui_page_sim_02_re <- function(id) {
               ),
               sliderInput(
                 inputId = ns("val_true_sd"), 
-                "True SD",
+                "True Within SD",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               ),
               sliderInput(
                 inputId = ns("val_between_sd"), 
                 "True Between SD",
-                min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
+                min = 0.0, max = 3, value = 1.0, step = 0.1, ticks = FALSE,
               )
             ),
             # h-space empty columns

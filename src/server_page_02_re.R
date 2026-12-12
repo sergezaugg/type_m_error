@@ -51,14 +51,14 @@ server_page_02_re <- function(id) {
   #--------------------------
   # Simulate one realized data set when rerun button clicked
   df_sim_results <- reactive({
-    combine_dfs_lin(par_a(), par_b())
-  }) |>
+    combine_dfs_lin(par_a(), par_b(), tau_sd_b = input$val_between_sd)
+  }) |> # rerun when any of below items is changed
     bindEvent(
       input$btn_rerun,
-      # input$val_m_studies,
       input$val_n_per_group,
       input$val_true_effect,
       input$val_true_sd,
+      input$val_between_sd,
       ignoreNULL = FALSE
     )
 
@@ -66,16 +66,17 @@ server_page_02_re <- function(id) {
   # perform the full simulation (Simulate multiple times)
   df_esti_all <- reactive({
     map_dfr(1:as.numeric(input$val_m_studies), function(i) {
-      df_all <- combine_dfs_lin(par_a(), par_b())
+      df_all <- combine_dfs_lin(par_a(), par_b(), input$val_between_sd)
       fit_and_prep_mod_summary(data = df_all, i = i)
     })
-  }) |> # do the simulation when any of below items is changed
+  }) |> # rerun simulation when any of below items is changed
     bindEvent(
       input$btn_rerun_sim,
       input$val_m_studies,
       input$val_n_per_group,
       input$val_true_effect,
       input$val_true_sd,
+      input$val_between_sd,
       ignoreNULL = FALSE
     )
 
@@ -96,7 +97,7 @@ server_page_02_re <- function(id) {
     if (df_plot()$true_pos %>% sum() > 0) { # spec: capture if not any study was significant
       ma_res_sign <- df_plot() %>%
         filter(true_pos == TRUE) %>%
-        pooled_estim_from_fixeff_ma()
+        pooled_estim_ma(ma_metod = "REML")
       poolmea_from_sign <- sprintf(
         "%.2f (%.2f-%.2f)",
         ma_res_sign$pooled_estimate,
@@ -114,7 +115,7 @@ server_page_02_re <- function(id) {
     }
 
     # meta-analysis stats from all studies
-    ma_res_all <- df_plot() %>% pooled_estim_from_fixeff_ma()
+    ma_res_all <- df_plot() %>% pooled_estim_ma(ma_metod = "REML")
     poolmea_from_all <- sprintf(
       "%.2f (%.2f-%.2f)",
       ma_res_all$pooled_estimate,

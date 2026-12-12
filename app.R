@@ -16,13 +16,13 @@ source("src/utils_sim.R")
 source("src/utils_plots.R")
 source("src/utils_styles.R")
 
-source("src/ui_page_sim_01.R")
+source("src/ui_page_sim_01_fe.R")
 source("src/ui_page_sim_02_re.R")
 
 source("src/ui_page02.R")
 source("src/ui_page03.R")
 
-source("src/server_page01.R")
+source("src/server_page_01_fe.R")
 source("src/server_page_02_re.R")
 
 source("contents/text_for_pages.R")
@@ -51,7 +51,7 @@ ui <- tagList(
 
     navbar_options = navbar_options(theme = "auto"),
     # pages
-    ui_page_sim_01(id = "fe1"),
+    ui_page_sim_01_fe(id = "fe1"),
     ui_page_sim_02_re(id = "re1"),
     ui_page02(),
     ui_page03(),
@@ -63,7 +63,7 @@ ui <- tagList(
 )
 
 server <- function(input, output, session) {
-  server_page01(id = "fe1")
+  server_page_01_fe(id = "fe1")
   server_page_02_re(id = "re1")
 }
 
