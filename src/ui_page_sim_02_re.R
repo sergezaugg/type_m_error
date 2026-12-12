@@ -13,9 +13,9 @@ ui_page_sim_02_re <- function(id) {
       column(
         width = 4,
         wellPanel(
-          style = "height: 400px;",
+          style = "height: 425px;",
           h5("Simulation parameters"),
-          div(style = "height: 25px;"),
+          div(style = "height: 5px;"),
           fluidRow(
             column(
               width = 5,
@@ -37,7 +37,7 @@ ui_page_sim_02_re <- function(id) {
               sliderInput(
                 inputId = ns("val_between_sd"), 
                 "True Between SD",
-                min = 0.0, max = 3, value = 1.0, step = 0.1, ticks = FALSE,
+                min = 0.0, max = 1.0, value = 0.5, step = 0.1, ticks = FALSE,
               )
             ),
             # h-space empty columns
@@ -83,12 +83,12 @@ ui_page_sim_02_re <- function(id) {
           ),
         ),
         wellPanel(
-          style = "height: 350px;",
+          style = "height: 325px;",
           fluidRow(
             column(
               width = 5,
               h5("Explore datasets"),
-              div(style = "height: 25px;"),
+              div(style = "height: 5px;"),
               p(ptext$info_expl_datasets_tx)
             ),
             column(
