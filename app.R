@@ -37,7 +37,7 @@ ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.3 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.4 - © 2026 Serge Zaugg"),
   
   navbarPage(
     # custom formatted title

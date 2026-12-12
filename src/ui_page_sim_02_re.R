@@ -8,7 +8,7 @@ ui_page_sim_02_re <- function(id) {
   ns <- NS(id)
   
   tabPanel(
-    "Simulate",
+    "Sim-Heterog (BETA)",
     fluidRow(
       column(
         width = 4,
@@ -97,7 +97,7 @@ ui_page_sim_02_re <- function(id) {
                 style = "text-align: right;",
                 actionButton(inputId = ns("btn_rerun"), "Next data set")
               ),
-              div(style = "height: 15px;"),
+              div(style = "height: 5px;"),
               plotOutput(outputId = ns("sim_plot"), height = "250px")
             )
           )
@@ -199,14 +199,9 @@ ui_page_sim_02_re <- function(id) {
         width = 4,
         wellPanel(
           style = "height: 760px;",
-          h6(ptext$info_background_ti),
-          p(ptext$info_background_tx),
-          h6(ptext$info_thisapp_ti),
-          p(ptext$info_thisapp_tx),
-          h6(ptext$info_guide_ti),
-          p(ptext$info_guide_tx),
-          h6(ptext$info_hint_ti),
-          p(ptext$info_hint_tx)
+          h6("Page under development ..."),
+          p("Will allow to simulate studies with heterogeneity of effect between studies"),
+         
         )
       )
     )
