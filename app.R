@@ -15,16 +15,12 @@ library(thematic)
 source("src/utils_sim.R")
 source("src/utils_plots.R")
 source("src/utils_styles.R")
-
 source("src/ui_page_sim_01_fe.R")
 source("src/ui_page_sim_02_re.R")
-
 source("src/ui_page02.R")
 source("src/ui_page03.R")
-
 source("src/server_page_01_fe.R")
 source("src/server_page_02_re.R")
-
 source("contents/text_for_pages.R")
 
 # Tell shiny where to find contents
@@ -32,12 +28,13 @@ addResourcePath("contents", "contents")
 
 # Enable automatic ggplot theming
 thematic::thematic_shiny()
+ggplot2::theme_set(theme_linedraw())
 
 ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.4 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.5 - © 2026 Serge Zaugg"),
   
   navbarPage(
     # custom formatted title

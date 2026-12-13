@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Build-Push-Docker
 
 on:
   release:
@@ -30,8 +30,6 @@ jobs:
           images: sergezaugg/type-m-error
           tags: |
             type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
             type=raw,value=latest
 
       - name: Build and push

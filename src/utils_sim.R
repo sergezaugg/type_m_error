@@ -7,7 +7,7 @@
 simulate_linear_data <- function(par) {
   x <- rep(par$x, par$n)
   y <- par$b0
-  print(paste("group mean: ", y))
+  # print(paste("group mean: ", y))
   y <- y + rnorm(n = par$n, mean = 0, sd = par$sd_res)
   df <- tibble(predictor = x, response = y)
   return(df)

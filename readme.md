@@ -1,6 +1,7 @@
 # Underpowered Research Undermines Science
 
 [![Python package tests](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml/badge.svg)](https://github.com/sergezaugg/type_m_error/actions/workflows/Rtests.yml)
+[![Docker build](https://github.com/sergezaugg/type_m_error/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/sergezaugg/type_m_error/actions/workflows/docker-publish.yml)
 ![R](https://img.shields.io/badge/R-4.5.1-blue?logo=r&logoColor=white)
 [![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/type_m_error)](https://github.com/sergezaugg/type_m_error/tags)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -75,7 +76,7 @@ type_m_error/
 │
 ├── sandbox/                 # misc temp code used for dev (not called by app)
 ├── .gitignore               # Files excluded from version control
-├── didactic_stats_app.Rproj # RStudio project configuration
+├── type_m_error.Rproj # RStudio project configuration
 ├── readme.md
 └── LICENSE
 ```
