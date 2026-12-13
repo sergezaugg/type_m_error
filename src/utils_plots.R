@@ -3,13 +3,41 @@
 # Author : Serge Zaugg
 # ---------------------------
 
+
+# Global categorical palette
+app_palette <- c(
+  "A" = "#ee6600",
+  "B" = "#ee6600",
+  "C" = "#A4009B",
+  "D" = "#0088ee"
+)
+
+# Reusable ggplot scale
+scale_colour_example_dataset <- function() {
+  scale_colour_manual(values = app_palette)
+}
+
+
+scale_colour_result_plot <- function() {
+  scale_colour_manual(
+    values = c(
+      "TRUE"  = "#0088ee",
+      "FALSE" = "#ff0022"
+    ),
+  )
+}
+
+
+
+
 render_example_dataset_plot <- function(df) {
   
   ggplot(df) +
     geom_jitter(
       aes(x = group, y = response, color = group),
       width = 0.15,
-      height = 0
+      height = 0,
+      size = 2
     ) +
     labs(
       x = "Group",
@@ -18,27 +46,27 @@ render_example_dataset_plot <- function(df) {
     theme(
       plot.margin = margin(t = 20, r = 10, b = 10, l = 10),
       panel.grid = element_blank(),
-      # panel.border = element_rect(linewidth = 1.0),
       axis.text = element_text(size = 11),
       legend.position = "none",
       axis.title.x = element_text(size = 14),
       axis.title.y = element_text(size = 14)
-    )
+    ) +
+    scale_colour_example_dataset()
 
 }
-
 
 
 render_sim_result_plot <- function(df, input) {
  
   ggplot(df) +
-    geom_point(aes(x = estimate, y = p_value, color = true_pos)) +
+    geom_point(aes(x = estimate, y = p_value, color = true_pos), size = 2) +
     scale_y_continuous(limits = c(0, 1)) +
     geom_hline(
       yintercept = as.numeric(input$val_alpha),
       linetype = "dotted",
       linewidth = 1.0
     ) +
+    scale_colour_result_plot() +
     labs(
       x = "Estimated effects",
       y = "P-value"
@@ -75,8 +103,7 @@ render_sim_result_plot <- function(df, input) {
       legend.position = "none",
       axis.title.x = element_text(size = 14),
       axis.title.y = element_text(size = 14)
-    )
- 
+    ) 
 }
 
 
