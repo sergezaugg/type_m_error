@@ -37,7 +37,7 @@ ui_page_sim_02_re <- function(id) {
               sliderInput(
                 inputId = ns("val_between_sd"), 
                 "True Between SD",
-                min = 0.0, max = 1.0, value = 0.5, step = 0.1, ticks = FALSE,
+                min = 0.0, max = 0.5, value = 0.1, step = 0.01, ticks = FALSE,
               )
             ),
             # h-space empty columns
