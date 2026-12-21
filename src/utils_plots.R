@@ -134,21 +134,10 @@ render_sim_result_plot_re <- function(df, input) {
       alpha = 0.10
     ) +
 
-    # annotate(
-    #   "text",
-    #   x = input$val_true_effect,
-    #   y = Inf,
-    #   label = "95% range\n of\n true effects",
-    #   hjust = 0.5,
-    #   vjust = 1.5,
-    #   size = 5
-    # ) +
-  
     geom_vline(
       xintercept = c(
         input$val_true_effect
       ),
-      # linetype = "dotted",
       linewidth = 1.0,
       color = "#ee6600"
     ) +

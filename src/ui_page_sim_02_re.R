@@ -206,8 +206,11 @@ ui_page_sim_02_re <- function(id) {
           h6("Page under development ..."),
           p("Will allow to simulate studies with heterogeneity of effect between studies"),
           
-          tableOutput(outputId = ns("sim_results_aa"))  ,
-          tableOutput(outputId = ns("sim_results_bb"))  
+          plotOutput(outputId = ns("diagn_plot")),
+          
+          # keep - can be useful bor live debugging
+          if (F) {tableOutput(outputId = ns("sim_results_diagn"))}
+            
           
         )
       )

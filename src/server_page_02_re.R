@@ -99,42 +99,14 @@ server_page_02_re <- function(id) {
       input$val_between_sd,
       ignoreNULL = FALSE
     )
-  
-  # get per study effect size 
-  df_icpt <- reactive({
-    map_dfr(df_all(), function(df) {
-      df %>%
-        pivot_longer(
-          cols = matches("^(group|icpt)(\\.\\d+)?$"),
-          names_to = c(".value", "replicate"),
-          names_pattern = "^(group|icpt)(?:\\.(\\d+))?$"
-        ) %>%
-        group_by(group) %>%
-        summarise(
-          per_study_effect = mean(icpt, na.rm = TRUE),
-          .groups = "drop"
-        )
-    }, .id = "iter") |> 
-      filter(group == "B")
-  })
- 
-  
- 
-  
-  
-  # main code 
+
   # Perform all model estimations
   df_esti_all <- reactive({
     map_dfr(seq_along(df_all()), function(i) {
       fit_and_prep_mod_summary(data = df_all()[[i]], i = i)
     })
   }) 
-  
-  
 
-  
-  
-  
   # Filter and derive from simulation results
   df_plot <- reactive(
     df_esti_all() %>%
@@ -145,10 +117,24 @@ server_page_02_re <- function(id) {
   )
   
   
-  # df_diagn <- reactive({
-  #   left_join(df_icpt(), df_plot(), by = c("iter"))
-  # })
-  
+  # spec - get per study effect size 
+  df_icpt <- reactive({
+    map_dfr(df_all(), function(df) {
+      df %>%
+        pivot_longer(
+          cols = matches("^(group|icpt)(\\.\\d+)?$"),
+          names_to = c(".value", "replicate"),
+          names_pattern = "^(group|icpt)(?:\\.(\\d+))?$"
+        ) %>%
+        group_by(group) %>%
+        summarise(
+          per_study_true_effect = mean(icpt, na.rm = TRUE),
+          .groups = "drop"
+        )
+    }, .id = "iter") |> 
+      filter(group == "B")
+  })
+ 
   df_diagn <- reactive({
     left_join(
       df_icpt() %>% mutate(iter = as.integer(iter)),
@@ -255,25 +241,18 @@ server_page_02_re <- function(id) {
     render_example_dataset_plot(df = df_sim_results())
   })
   
-  
-  
-
   output$resu_plot <- renderPlot({
     render_sim_result_plot_re(df = df_plot(), input = input)
   })
   
-  
-  # dev 
-  output$sim_results_aa <- renderTable({
-    df_icpt()
-  })
-  
-  output$sim_results_bb <- renderTable({
-    # df_plot()
+  output$sim_results_diagn <- renderTable({
     df_diagn()
   })
   
-  
+  output$diagn_plot <- renderPlot({
+    ggplot(df_diagn()) +
+      geom_point(aes(x = per_study_true_effect, y = estimate))
+  })
   
   
   })
