@@ -85,6 +85,7 @@ ui_page_sim_02_re <- function(id) {
                   )
                 )
               ),
+              tags$small("*Based on True effect Mean"),
             )
           ),
         ),

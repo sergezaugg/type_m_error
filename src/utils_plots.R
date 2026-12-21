@@ -146,8 +146,8 @@ render_sim_result_plot_re <- function(df, input) {
       y = Inf,
       label = paste0("95%-Range of true effects"),
       angle = 90,
-      hjust = 0.9,
-      vjust = 1.5,
+      hjust = 1.1,
+      vjust = 1.0, # 
       size = 5,
       color = "#ee6600"
     ) +
