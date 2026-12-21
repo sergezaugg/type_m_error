@@ -69,7 +69,8 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Std. effect size*"),
                 card_body(
                   h2(textOutput(outputId = ns("stand_eff_size")),
-                     style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     class = "custom-card-format"
                   )
                 )
               ),
@@ -79,7 +80,8 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Effective power*"),
                 card_body(
                   h2(textOutput(outputId = ns("pow_calc_pow")),
-                     style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     class = "custom-card-format"
                   )
                 )
               ),
@@ -139,7 +141,9 @@ ui_page_sim_02_re <- function(id) {
                 card_header("True effect"),
                 card_body(
                   h2(textOutput(outputId = ns("true_effect")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
+                     
                   )
                 )
               ),
@@ -154,7 +158,9 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput(outputId = ns("poolmea_from_all")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
+                     
                   )
                 )
               ),
@@ -165,7 +171,9 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Bias"),
                 card_body(
                   h2(textOutput(outputId = ns("estimated_abs_bias_ns")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
+                     
                   )
                 )
               )
@@ -180,7 +188,9 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput(outputId = ns("poolmea_from_sign")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
+                     
                   )
                 )
               ),
@@ -191,7 +201,9 @@ ui_page_sim_02_re <- function(id) {
                 card_header("Bias"),
                 card_body(
                   h2(textOutput(outputId = ns("estimated_abs_bias_sign")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
+                     
                   )
                 )
               )
