@@ -28,8 +28,6 @@ scale_colour_result_plot <- function() {
 }
 
 
-
-
 render_example_dataset_plot <- function(df) {
   
   ggplot(df) +
@@ -56,69 +54,26 @@ render_example_dataset_plot <- function(df) {
 }
 
 
-render_sim_result_plot <- function(df, input) {
+render_sim_result_plot_fe <- function(df, input) {
  
   ggplot(df) +
     
-    # -------------------------------
-    # handle true effect or effect range
-    {
-      if (!is.null(input$val_between_sd)) { # if RE page 
-        annotate(
-          "rect",
-          xmin = input$val_true_effect - 2 * input$val_between_sd,
-          xmax = input$val_true_effect + 2 * input$val_between_sd,
-          ymin = -Inf,
-          ymax = Inf,
-          fill = "#ee6600",
-          alpha = 0.10
-        )
-      } else { # if FE page 
-        # geom_vline(
-        #   xintercept = input$val_true_effect,
-        #   linetype = "dotted",
-        #   linewidth = 1.0
-        # ) 
-        annotate(
-          "text",
-          x = input$val_true_effect,
-          y = Inf,
-          label = paste0("Mean true effect = ", input$val_true_effect),
-          angle = 90,
-          hjust = 1.2,
-          vjust = 1.5,
-          size = 5
-        )
-      }
-    } +
-    
-    # {
-    #   if (!is.null(input$val_between_sd)) { # if RE page 
-    #   # leave empty 
-    #   } else { # if FE page 
-    #       annotate(
-    #         "text",
-    #         x = input$val_true_effect,
-    #         y = Inf,
-    #         label = paste0("Mean true effect = ", input$val_true_effect),
-    #         angle = 90,
-    #         hjust = 1.2,
-    #         vjust = 1.5,
-    #         size = 5
-    #       )
-    #   }
-    # } +
-    # -------------------------------
-  
+    annotate(
+      "text",
+      x = input$val_true_effect,
+      y = Inf,
+      label = paste0("Mean true effect = ", input$val_true_effect),
+      angle = 90,
+      hjust = 1.2,
+      vjust = 1.5,
+      size = 5
+    ) +
     
     geom_vline(
       xintercept = input$val_true_effect,
       linetype = "dotted",
       linewidth = 1.0
     ) +
-    
-   
-    
     
     geom_point(aes(x = estimate, y = p_value, color = true_pos), size = 2) +
     scale_y_continuous(limits = c(0, 1)) +
@@ -154,4 +109,72 @@ render_sim_result_plot <- function(df, input) {
     ) 
 }
 
+
+render_sim_result_plot_re <- function(df, input) {
+  
+  ggplot(df) +
+    
+    annotate(
+      "rect",
+      xmin = input$val_true_effect - 2 * input$val_between_sd,
+      xmax = input$val_true_effect + 2 * input$val_between_sd,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = "#ee6600",
+      alpha = 0.10
+    ) +
+
+    annotate(
+      "text",
+      x = input$val_true_effect,
+      y = Inf,
+      label = "95% range\n of\n true effects",
+      hjust = 0.5,
+      vjust = 1.5,
+      size = 5
+    ) +
+  
+    geom_vline(
+      # xintercept = input$val_true_effect,
+      xintercept = c(
+        input$val_true_effect - 2 * input$val_between_sd,
+        input$val_true_effect + 2 * input$val_between_sd
+      ),
+      linetype = "dotted",
+      linewidth = 1.0
+    ) +
+
+    geom_point(aes(x = estimate, y = p_value, color = true_pos), size = 2) +
+    scale_y_continuous(limits = c(0, 1)) +
+    
+    geom_hline(
+      yintercept = as.numeric(input$val_alpha),
+      linetype = "dotted",
+      linewidth = 1.0
+    ) +
+    scale_colour_result_plot() +
+    labs(
+      x = "Estimated effects",
+      y = "P-value"
+    ) +
+    
+    annotate(
+      "text",
+      x = Inf,
+      y = as.numeric(input$val_alpha),
+      label = paste0("α = ", input$val_alpha),
+      hjust = 1.1,
+      vjust = -0.5,
+      size = 5,
+    ) +
+    
+    theme(
+      plot.margin = margin(t = 20, r = 10, b = 10, l = 10),
+      panel.grid = element_blank(),
+      axis.text = element_text(size = 11),
+      legend.position = "none",
+      axis.title.x = element_text(size = 14),
+      axis.title.y = element_text(size = 14)
+    ) 
+}
 

@@ -185,7 +185,7 @@ server_page_01_fe <- function(id) {
   })
 
   output$resu_plot <- renderPlot({
-    render_sim_result_plot(df = df_plot(), input = input)
+    render_sim_result_plot_fe(df = df_plot(), input = input)
   })
   
   })
