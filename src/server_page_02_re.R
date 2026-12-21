@@ -64,25 +64,6 @@ server_page_02_re <- function(id) {
 
   #-------------------------------
   # perform the full simulation (Simulate multiple times)
-  
-  # df_esti_all <- reactive({
-  #   map_dfr(1:as.numeric(input$val_m_studies), function(i) {
-  #     df_all <- combine_dfs_lin(par_a(), par_b(), input$val_between_sd)
-  #     fit_and_prep_mod_summary(data = df_all, i = i)
-  #   })
-  # }) |> # rerun simulation when any of below items is changed
-  #   bindEvent(
-  #     input$btn_rerun_sim,
-  #     input$val_m_studies,
-  #     input$val_n_per_group,
-  #     input$val_true_effect,
-  #     input$val_true_sd,
-  #     input$val_between_sd,
-  #     ignoreNULL = FALSE
-  #   )
-  
-  
-  #------------------------------------------------
   # new 
   # Generate all simulated datasets
   df_all <- reactive({
@@ -245,15 +226,18 @@ server_page_02_re <- function(id) {
     render_sim_result_plot_re(df = df_plot(), input = input)
   })
   
-  output$sim_results_diagn <- renderTable({
-    df_diagn()
-  })
+  # keep for dev!
+  if (F) {
+    output$sim_results_diagn <- renderTable({
+      df_diagn()
+    })
+  }
   
-  output$diagn_plot <- renderPlot({
-    ggplot(df_diagn()) +
-      geom_point(aes(x = per_study_true_effect, y = estimate))
-  })
-  
+  if (F) {
+    output$diagn_plot <- renderPlot({
+      render_sim_dev_diagnostic_plot_re(df = df_diagn(), input = input)
+    })
+  }
   
   })
 }

@@ -8,7 +8,7 @@ ui_page_sim_02_re <- function(id) {
   ns <- NS(id)
   
   tabPanel(
-    "Sim-Heterog (BETA)",
+    "Simulate (Heterog. Effect)",
     fluidRow(
       column(
         width = 4,
@@ -18,7 +18,7 @@ ui_page_sim_02_re <- function(id) {
           div(style = "height: 5px;"),
           fluidRow(
             column(
-              width = 5,
+              width = 6, # ---
               sliderInput(
                 inputId = ns("val_n_per_group"), 
                 "Sample size per group",
@@ -33,19 +33,19 @@ ui_page_sim_02_re <- function(id) {
               
               sliderInput(
                 inputId = ns("val_between_sd"), 
-                "True effect SD",
+                "True effect SD between studies",
                 min = 0.0, max = 0.5, value = 0.1, step = 0.01, ticks = FALSE,
               ),
               
               sliderInput(
                 inputId = ns("val_true_sd"), 
-                "True Within SD",
+                "Outcome SD within studies",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               ),
 
             ),
             # h-space empty columns
-            column(width = 2, ),
+            column(width = 1),
             # 2nd col
             column(
               width = 5,
@@ -66,7 +66,7 @@ ui_page_sim_02_re <- function(id) {
               card(
                 height = "70px",
                 padding = 0,
-                card_header("Std. effect size"),
+                card_header("Std. effect size*"),
                 card_body(
                   h2(textOutput(outputId = ns("stand_eff_size")),
                      style = "color: #0099ff; margin: 0; font-size: 18px;"
@@ -76,7 +76,7 @@ ui_page_sim_02_re <- function(id) {
               card(
                 height = "70px",
                 padding = 0,
-                card_header("Effective power"),
+                card_header("Effective power*"),
                 card_body(
                   h2(textOutput(outputId = ns("pow_calc_pow")),
                      style = "color: #0099ff; margin: 0; font-size: 18px;"
@@ -203,15 +203,23 @@ ui_page_sim_02_re <- function(id) {
         width = 4,
         wellPanel(
           style = "height: 760px;",
-          h6("Page under development ..."),
-          p("Will allow to simulate studies with heterogeneity of effect between studies"),
+          h6("Heterogeneity of effect between studies"),
+          p("This simulation is more realistic than the 'fixed effects' because it assumes that the true effect varies 
+            between studies, e.g. due to differences in the populations being studied or shifts 
+            in population characteristics over time.
+            However, the results are more complex to interpret. 
+            This section is therefore intended primarily for
+            readers with a solid statistical background."),
           
-          plotOutput(outputId = ns("diagn_plot")),
+          p("Of note, this simulation allows for scenarios in which a treatment is beneficial 
+            in some populations but harmful in others. In such situations, the pooled effect estimate may 
+            mask important differences between populations and should therefore be interpreted with caution. 
+            The average effect alone may not adequately represent the treatment effect in any particular population."),
           
-          # keep - can be useful bor live debugging
+          # keep - can be useful for live debugging
+          if (F) {plotOutput(outputId = ns("diagn_plot"))},
           if (F) {tableOutput(outputId = ns("sim_results_diagn"))}
             
-          
         )
       )
     )

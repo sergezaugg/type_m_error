@@ -25,7 +25,7 @@ combine_dfs_lin <- function(par_a, par_b, tau_sd_b = 0.0) {
   par_b$b0 <- par_b$b0 + rnd_icpt_b
   df_b <- simulate_linear_data(par_b)
   df_b$group <- "B"
-  df_b$icpt <- par_b$b0 + rnd_icpt_b
+  df_b$icpt <- par_b$b0 # + rnd_icpt_b
  
   # ----
   dfs <- bind_rows(df_a, df_b)

@@ -3,14 +3,12 @@
 # Author : Serge Zaugg
 # ---------------------------
 
-# first page
-
 ui_page_sim_01_fe <- function(id) { 
   
   ns <- NS(id)
   
   tabPanel(
-    "Simulate",
+    "Simulate (Fixed Effect)",
     fluidRow(
       column(
         width = 4,
@@ -20,7 +18,7 @@ ui_page_sim_01_fe <- function(id) {
           div(style = "height: 25px;"),
           fluidRow(
             column(
-              width = 5,
+              width = 6,
               sliderInput(
                 inputId = ns("val_n_per_group"), 
                 "Sample size per group",
@@ -28,17 +26,17 @@ ui_page_sim_01_fe <- function(id) {
               ),
               sliderInput(
                 inputId = ns("val_true_effect"), 
-                "True effect",
+                "True effect (same for all studies)",
                 min = 0, max = 1, value = 0.5, step = 0.05, ticks = FALSE,
               ),
               sliderInput(
                 inputId = ns("val_true_sd"), 
-                "True SD",
+                "Outcome SD within studies",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               )
             ),
             # h-space empty columns
-            column(width = 2, ),
+            column(width = 1),
             # 2nd col
             column(
               width = 5,
