@@ -64,10 +64,30 @@ server_page_02_re <- function(id) {
 
   #-------------------------------
   # perform the full simulation (Simulate multiple times)
-  df_esti_all <- reactive({
-    map_dfr(1:as.numeric(input$val_m_studies), function(i) {
-      df_all <- combine_dfs_lin(par_a(), par_b(), input$val_between_sd)
-      fit_and_prep_mod_summary(data = df_all, i = i)
+  
+  # df_esti_all <- reactive({
+  #   map_dfr(1:as.numeric(input$val_m_studies), function(i) {
+  #     df_all <- combine_dfs_lin(par_a(), par_b(), input$val_between_sd)
+  #     fit_and_prep_mod_summary(data = df_all, i = i)
+  #   })
+  # }) |> # rerun simulation when any of below items is changed
+  #   bindEvent(
+  #     input$btn_rerun_sim,
+  #     input$val_m_studies,
+  #     input$val_n_per_group,
+  #     input$val_true_effect,
+  #     input$val_true_sd,
+  #     input$val_between_sd,
+  #     ignoreNULL = FALSE
+  #   )
+  
+  
+  #------------------------------------------------
+  # new 
+  # Generate all simulated datasets
+  df_all <- reactive({
+    map(1:as.numeric(input$val_m_studies), function(i) {
+      combine_dfs_lin(par_a(), par_b(), input$val_between_sd)
     })
   }) |> # rerun simulation when any of below items is changed
     bindEvent(
@@ -79,7 +99,42 @@ server_page_02_re <- function(id) {
       input$val_between_sd,
       ignoreNULL = FALSE
     )
+  
+  # get per study effect size 
+  df_icpt <- reactive({
+    map_dfr(df_all(), function(df) {
+      df %>%
+        pivot_longer(
+          cols = matches("^(group|icpt)(\\.\\d+)?$"),
+          names_to = c(".value", "replicate"),
+          names_pattern = "^(group|icpt)(?:\\.(\\d+))?$"
+        ) %>%
+        group_by(group) %>%
+        summarise(
+          per_study_effect = mean(icpt, na.rm = TRUE),
+          .groups = "drop"
+        )
+    }, .id = "iter") |> 
+      filter(group == "B")
+  })
+ 
+  
+ 
+  
+  
+  # main code 
+  # Perform all model estimations
+  df_esti_all <- reactive({
+    map_dfr(seq_along(df_all()), function(i) {
+      fit_and_prep_mod_summary(data = df_all()[[i]], i = i)
+    })
+  }) 
+  
+  
 
+  
+  
+  
   # Filter and derive from simulation results
   df_plot <- reactive(
     df_esti_all() %>%
@@ -88,6 +143,21 @@ server_page_02_re <- function(id) {
         true_pos = p_value <= as.numeric(input$val_alpha) & estimate > 0
       )
   )
+  
+  
+  # df_diagn <- reactive({
+  #   left_join(df_icpt(), df_plot(), by = c("iter"))
+  # })
+  
+  df_diagn <- reactive({
+    left_join(
+      df_icpt() %>% mutate(iter = as.integer(iter)),
+      df_plot(),
+      by = "iter"
+    )
+  })
+  
+  
 
   # Prepare summary stats from sum results
   meta_results <- reactive({
@@ -184,10 +254,27 @@ server_page_02_re <- function(id) {
   output$sim_plot <- renderPlot({
     render_example_dataset_plot(df = df_sim_results())
   })
+  
+  
+  
 
   output$resu_plot <- renderPlot({
     render_sim_result_plot_re(df = df_plot(), input = input)
   })
+  
+  
+  # dev 
+  output$sim_results_aa <- renderTable({
+    df_icpt()
+  })
+  
+  output$sim_results_bb <- renderTable({
+    # df_plot()
+    df_diagn()
+  })
+  
+  
+  
   
   })
 }

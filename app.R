@@ -6,6 +6,7 @@
 library(shiny)
 library(bslib)
 library(dplyr)
+library(tidyr)
 library(purrr)
 library(tibble)
 library(ggplot2)

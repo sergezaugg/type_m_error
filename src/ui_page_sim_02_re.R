@@ -24,21 +24,25 @@ ui_page_sim_02_re <- function(id) {
                 "Sample size per group",
                 min = 5, max = 200, value = 70, step = 1, ticks = FALSE,
               ),
+              
               sliderInput(
                 inputId = ns("val_true_effect"), 
-                "True effect",
+                "True effect Mean",
                 min = 0, max = 1, value = 0.5, step = 0.05, ticks = FALSE,
               ),
+              
+              sliderInput(
+                inputId = ns("val_between_sd"), 
+                "True effect SD",
+                min = 0.0, max = 0.5, value = 0.1, step = 0.01, ticks = FALSE,
+              ),
+              
               sliderInput(
                 inputId = ns("val_true_sd"), 
                 "True Within SD",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               ),
-              sliderInput(
-                inputId = ns("val_between_sd"), 
-                "True Between SD",
-                min = 0.0, max = 0.5, value = 0.1, step = 0.01, ticks = FALSE,
-              )
+
             ),
             # h-space empty columns
             column(width = 2, ),
@@ -201,7 +205,10 @@ ui_page_sim_02_re <- function(id) {
           style = "height: 760px;",
           h6("Page under development ..."),
           p("Will allow to simulate studies with heterogeneity of effect between studies"),
-         
+          
+          tableOutput(outputId = ns("sim_results_aa"))  ,
+          tableOutput(outputId = ns("sim_results_bb"))  
+          
         )
       )
     )

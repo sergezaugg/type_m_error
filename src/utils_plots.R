@@ -123,26 +123,37 @@ render_sim_result_plot_re <- function(df, input) {
       fill = "#ee6600",
       alpha = 0.10
     ) +
-
+    
     annotate(
-      "text",
-      x = input$val_true_effect,
-      y = Inf,
-      label = "95% range\n of\n true effects",
-      hjust = 0.5,
-      vjust = 1.5,
-      size = 5
+      "rect",
+      xmin = input$val_true_effect - 1 * input$val_between_sd,
+      xmax = input$val_true_effect + 1 * input$val_between_sd,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = "#ee6600",
+      alpha = 0.10
     ) +
+
+    # annotate(
+    #   "text",
+    #   x = input$val_true_effect,
+    #   y = Inf,
+    #   label = "95% range\n of\n true effects",
+    #   hjust = 0.5,
+    #   vjust = 1.5,
+    #   size = 5
+    # ) +
   
     geom_vline(
-      # xintercept = input$val_true_effect,
       xintercept = c(
-        input$val_true_effect - 2 * input$val_between_sd,
-        input$val_true_effect + 2 * input$val_between_sd
+        input$val_true_effect
       ),
-      linetype = "dotted",
-      linewidth = 1.0
+      # linetype = "dotted",
+      linewidth = 1.0,
+      color = "#ee6600"
     ) +
+    
+    
 
     geom_point(aes(x = estimate, y = p_value, color = true_pos), size = 2) +
     scale_y_continuous(limits = c(0, 1)) +
