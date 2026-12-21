@@ -6,6 +6,7 @@
 library(shiny)
 library(bslib)
 library(dplyr)
+library(tidyr)
 library(purrr)
 library(tibble)
 library(ggplot2)
@@ -34,7 +35,7 @@ ui <- tagList(
   # get CSS styles 
   includeCSS("styles/styles.css"),
   # custom footer note 
-  app_custom_footer(text = "v1.0.5 - © 2026 Serge Zaugg"),
+  app_custom_footer(text = "v1.0.6 - © 2026 Serge Zaugg"),
   
   navbarPage(
     # custom formatted title

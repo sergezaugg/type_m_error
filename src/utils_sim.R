@@ -13,26 +13,20 @@ simulate_linear_data <- function(par) {
   return(df)
 }
 
-# combine_dfs_lin_old <- function(...) {
-#   pars <- list(...)
-#   dfs <- lapply(seq_along(pars), function(i) {
-#     df <- simulate_linear_data(pars[[i]])
-#     df$group <- LETTERS[i]
-#     df
-#   })
-#   dfs <- bind_rows(dfs)
-#   dfs <- dfs %>% mutate(group = factor(group))
-#   return(dfs)
-# }
-
 combine_dfs_lin <- function(par_a, par_b, tau_sd_b = 0.0) {
+  
+  # group A
   df_a <- simulate_linear_data(par_a)
   df_a$group <- "A"
-  # add random intercept to broup B 
-  par_b$b0 <- par_b$b0 + rnorm(n = 1, mean = 0, sd = tau_sd_b)
-  # print(par_b$b0)
+  df_a$icpt <- par_a$b0
+  
+  # group B + add random intercept to group B 
+  rnd_icpt_b <- rnorm(n = 1, mean = 0, sd = tau_sd_b)
+  par_b$b0 <- par_b$b0 + rnd_icpt_b
   df_b <- simulate_linear_data(par_b)
   df_b$group <- "B"
+  df_b$icpt <- par_b$b0 # + rnd_icpt_b
+ 
   # ----
   dfs <- bind_rows(df_a, df_b)
   dfs <- dfs %>% mutate(group = factor(group))

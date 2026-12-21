@@ -3,14 +3,12 @@
 # Author : Serge Zaugg
 # ---------------------------
 
-# first page
-
 ui_page_sim_01_fe <- function(id) { 
   
   ns <- NS(id)
   
   tabPanel(
-    "Simulate",
+    "Simulate (Fixed Effect)",
     fluidRow(
       column(
         width = 4,
@@ -20,7 +18,7 @@ ui_page_sim_01_fe <- function(id) {
           div(style = "height: 25px;"),
           fluidRow(
             column(
-              width = 5,
+              width = 6,
               sliderInput(
                 inputId = ns("val_n_per_group"), 
                 "Sample size per group",
@@ -28,17 +26,17 @@ ui_page_sim_01_fe <- function(id) {
               ),
               sliderInput(
                 inputId = ns("val_true_effect"), 
-                "True effect",
+                "True effect (same for all studies)",
                 min = 0, max = 1, value = 0.5, step = 0.05, ticks = FALSE,
               ),
               sliderInput(
                 inputId = ns("val_true_sd"), 
-                "True SD",
+                "Outcome SD within studies",
                 min = 0.1, max = 3, value = 1.5, step = 0.1, ticks = FALSE,
               )
             ),
             # h-space empty columns
-            column(width = 2, ),
+            column(width = 1),
             # 2nd col
             column(
               width = 5,
@@ -62,7 +60,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Std. effect size"),
                 card_body(
                   h2(textOutput(outputId = ns("stand_eff_size")),
-                     style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     class = "custom-card-format"
                   )
                 )
               ),
@@ -72,7 +71,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Effective power"),
                 card_body(
                   h2(textOutput(outputId = ns("pow_calc_pow")),
-                     style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 18px;"
+                     class = "custom-card-format"
                   )
                 )
               ),
@@ -132,7 +132,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("True effect"),
                 card_body(
                   h2(textOutput(outputId = ns("true_effect")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
                   )
                 )
               ),
@@ -147,7 +148,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput(outputId = ns("poolmea_from_all")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
                   )
                 )
               ),
@@ -158,7 +160,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Bias"),
                 card_body(
                   h2(textOutput(outputId = ns("estimated_abs_bias_ns")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
                   )
                 )
               )
@@ -173,7 +176,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Pooled effect"),
                 card_body(
                   h2(textOutput(outputId = ns("poolmea_from_sign")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
                   )
                 )
               ),
@@ -184,7 +188,8 @@ ui_page_sim_01_fe <- function(id) {
                 card_header("Bias"),
                 card_body(
                   h2(textOutput(outputId = ns("estimated_abs_bias_sign")),
-                     style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     # style = "color: #0099ff; margin: 0; font-size: 14px;"
+                     class = "custom-mini-card-format"
                   )
                 )
               )
